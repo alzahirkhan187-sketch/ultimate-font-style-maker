@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Stylish Nickname Maker — PREMIUM Edition (Powered by Alzahir Khan)</title>
+<meta name="description" content="Generate 200+ premium stylish nicknames and text decorations. Copy, save favorites, export/import. Powered by Alzahir Khan." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#04060a;
+    --card:#071826;
+    --accent1:#00ffa3;
+    --accent2:#00b4ff;
+    --muted:#98cbd6;
+    --glass: rgba(255,255,255,0.03);
+    --glass-2: rgba(255,255,255,0.02);
+    --neon-border: rgba(0,255,150,0.12);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family:Inter,Arial,system-ui; background:
+    radial-gradient(1200px 400px at 10% 10%, rgba(0,180,255,0.03), transparent 6%),
+    linear-gradient(180deg,#020408 0%, #061428 100%);
+    color:#e8fbf7; -webkit-font-smoothing:antialiased; padding:18px;
+    display:flex; justify-content:center;
+  }
+  .wrap{width:100%; max-width:1200px}
+  header{display:flex; gap:12px; align-items:center; margin-bottom:14px}
+  .logo{
+    width:70px; height:70px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    background: linear-gradient(135deg,var(--accent1),var(--accent2)); font-weight:800; font-family:'Share Tech Mono', monospace; color:#001;
+    box-shadow: 0 8px 40px rgba(0,180,255,0.06), inset 0 -6px 18px rgba(0,0,0,0.25);
+  }
+  h1{margin:0; font-size:20px; letter-spacing:0.6px}
+  p.lead{margin:4px 0 0; color:var(--muted); font-size:13px}
+
+  .controls-top{display:flex; gap:8px; align-items:center; margin-top:8px; margin-bottom:14px; flex-wrap:wrap;}
+  .search{flex:1; display:flex; gap:8px; align-items:center}
+
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:14px; padding:14px; box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.02);
+  }
+
+  .grid{ display:grid; grid-template-columns: 1fr 380px; gap:16px; }
+  @media (max-width:980px){ .grid{grid-template-columns:1fr} .rightcol{order:2} }
+
+  input[type="text"], textarea, select {
+    width:100%; padding:10px; border-radius:10px; background:transparent; color:inherit;
+    border:1px solid rgba(255,255,255,0.04);
+  }
+
+  .btn{ background: linear-gradient(90deg,var(--accent1),var(--accent2)); color:#001; padding:10px 14px; border-radius:10px; border:none; cursor:pointer; font-weight:700; }
+  .btn.ghost{ background:transparent; border:1px solid rgba(255,255,255,0.04); color:var(--muted); }
+  .small{ padding:8px 10px; border-radius:8px; background:transparent; border:1px solid rgba(255,255,255,0.04); cursor:pointer; color:var(--muted) }
+
+  .templates{ display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; margin-top:12px; }
+  @media (max-width:680px){ .templates{grid-template-columns:repeat(1,1fr)} }
+  .tpl{ padding:10px; border-radius:10px; background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00)); display:flex; flex-direction:column; gap:8px; min-height:84px; border:1px solid rgba(255,255,255,0.02) }
+  .tpl .text{ font-size:18px; font-weight:700; word-break:break-word; color:#dffbf1 }
+  .tpl .meta{ display:flex; justify-content:space-between; align-items:center; gap:8px; color:var(--muted); font-size:13px }
+  .tpl .btns{ display:flex; gap:8px; }
+
+  .rightcol .card { position: sticky; top:18px; }
+
+  .fav-list{ max-height:300px; overflow:auto; padding-right:6px }
+
+  .footer{ text-align:center; margin-top:12px; color:var(--muted); font-size:13px }
+
+  /* neon outline on focus */
+  .neon-outline{ box-shadow: 0 6px 30px rgba(0,255,150,0.03); border-color: var(--neon-border); }
+
+  .preview-area{ margin-top:10px; padding:10px; border-radius:10px; background: rgba(0,0,0,0.3); min-height:60px; font-weight:700; }
+
+  code{ background: rgba(255,255,255,0.02); padding:2px 6px; border-radius:6px; font-family:monospace; }
+
+  /* small helper */
+  .muted{ color:var(--muted); font-size:13px }
+
+  /* tooltip for copied */
+  .copied-msg{ display:inline-block; padding:6px 10px; border-radius:8px; background:rgba(0,0,0,0.6); color:#fff; font-size:12px }
+
+  /* light mode */
+  body.light { background: linear-gradient(180deg,#f7fbff,#f1f8ff); color:#071226 }
+  body.light .card { background: #fff; color:#071226; border:1px solid rgba(0,0,0,0.06); }
+  body.light .small{ color:#071226 }
+
+  /* premium header sparkle */
+  .spark{ color:var(--accent1); text-shadow:0 4px 30px rgba(0,255,160,0.08); }
+
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">SN</div>
+      <div style="flex:1">
+        <h1><span class="spark">Stylish Nickname Maker</span> — PREMIUM EDITION</h1>
+        <p class="lead">Generate 200+ ultra-stylish nicknames with symbols, frames and rare unicode. Copy, favorite, export/import. <span class="muted">Powered by Alzahir Khan</span></p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="lightToggle" class="small">Toggle Light</button>
+        <button id="neonToggle" class="small">Toggle Glow</button>
+      </div>
+    </header>
+
+    <div class="controls-top">
+      <div class="search" style="gap:8px">
+        <input id="inputText" type="text" placeholder="Type a name or any text (e.g. Zahirkhan) — then Generate Styles" />
+        <button id="genBtn" class="btn">Generate Styles</button>
+        <button id="copyAll" class="small">Copy All</button>
+        <button id="randomBtn" class="small">Randomize</button>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button id="exportFav" class="small">Export Favorites</button>
+        <button id="importFav" class="small">Import Favorites</button>
+        <input id="importFile" type="file" accept=".json" style="display:none" />
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- left -->
+      <div>
+        <div class="card">
+          <label class="muted">Base Text</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input id="baseText" type="text" placeholder="Type here or leave blank for sample" />
+            <select id="presetSelect" style="width:220px">
+              <option value="">Choose Preset / Symbols</option>
+              <option value="stars">★ Frame</option>
+              <option value="bracket">《Bracket》</option>
+              <option value="sparkle">Sparkle</option>
+              <option value="swords">⚔️ Blade</option>
+              <option value="crown">Crown</option>
+              <option value="glitch">Zalgo / Glitch</option>
+              <option value="matrix">Matrix Style</option>
+              <option value="love">Love / Heart</option>
+            </select>
+          </div>
+
+          <div style="margin-top:10px" class="muted">Press <code>Generate Styles</code> to create many premium variants based on the base text.</div>
+
+          <div class="templates card" id="templates"></div>
+
+        </div>
+      </div>
+
+      <!-- right -->
+      <div class="rightcol">
+        <div class="card">
+          <h3 style="margin-top:0">Preview & Customize</h3>
+          <input id="previewInput" type="text" placeholder="Select a template to edit..." />
+          <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+            <button id="previewCopy" class="btn">Copy</button>
+            <button id="previewFav" class="small">Save Favorite</button>
+            <button id="previewShare" class="small">Share Link</button>
+          </div>
+          <div class="preview-area" id="previewArea">Preview will appear here.</div>
+          <div style="margin-top:10px" class="muted">Edit preview text if you want to customize before copying.</div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Favorites</h3>
+          <div id="favList" class="fav-list"></div>
+          <div style="display:flex;gap:8px;margin-top:8px;justify-content:space-between">
+            <button id="clearFavs" class="small">Clear All</button>
+            <button id="downloadFavs" class="small">Download JSON</button>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Quick Packs</h3>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <button class="small" onclick="applyPreset('stars')">Stars Pack</button>
+            <button class="small" onclick="applyPreset('bracket')">Bracket Pack</button>
+            <button class="small" onclick="applyPreset('sparkle')">Sparkle Pack</button>
+            <button class="small" onclick="applyPreset('matrix')">Matrix Pack</button>
+            <button class="small" onclick="applyPreset('glitch')">Glitch Pack</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer">Made with ❤️ by <strong>Alzahir Khan</strong> — Premium Unicode Styles • Local & Private</div>
+  </div>
+
+<script>
+/*
+  PREMIUM Stylish Nickname Maker — Single File
+  - Many style transforms + wrappers
+  - Favorites (localStorage), export/import
+  - Copy per template & preview
+  - Generates 200+ variants by combining transforms and frames
+*/
+
+/* ---------- Utilities ---------- */
+const $ = id => document.getElementById(id);
+function escapeForURL(s){ return encodeURIComponent(s); }
+function now(){ return Date.now(); }
+
+/* ---------- Storage keys ---------- */
+const STORAGE_FAVS = 'sn_premium_favs_v2';
+
+/* ---------- Transform helpers & maps ---------- */
+/* Basic mapping function generator for uppercase/lowercase alphabets */
+function buildMap(mapStr){
+  // mapStr expected as array length 52 (A-Z then a-z) or 26+26
+  return function(s){
+    let out = '';
+    for(const ch of s){
+      const code = ch.charCodeAt(0);
+      if(ch >= 'A' && ch <= 'Z'){
+        out += mapStr[ ch.charCodeAt(0) - 65 ] || ch;
+      } else if(ch >= 'a' && ch <= 'z'){
+        out += mapStr[ 26 + (ch.charCodeAt(0) - 97) ] || ch;
+      } else out += ch;
+    }
+    return out;
+  }
+}
+
+/* Some prebuilt maps (partial where necessary) */
+
+/* FULLWIDTH map */
+const fullwidthChars = (function(){
+  const arr = [];
+  for(let i=0;i<26;i++){
+    arr[i] = String.fromCharCode(0xFF21 + i); // A-Z Fullwidth
+    arr[26+i] = String.fromCharCode(0xFF41 + i); // a-z fullwidth
+  }
+  return arr;
+})();
+
+/* Double width (Fullwidth) */
+const fnFullwidth = buildMap(fullwidthChars);
+
+/* Bold script (pseudo) using Unicode Mathematical Bold + lowercase */
+const boldChars = (function(){
+  const arr = [];
+  const boldUpperStart = 0x1D400; // 𝐀
+  const boldLowerStart = 0x1D41A; // 𝐚
+  for(let i=0;i<26;i++){
+    arr[i] = String.fromCharCode(boldUpperStart + i);
+    arr[26+i] = String.fromCharCode(boldLowerStart + i);
+  }
+  return arr;
+})();
+const fnBold = buildMap(boldChars);
+
+/* Italic script */
+const italicChars = (function(){
+  const arr = [];
+  const startUpper = 0x1D434; // 𝑨
+  const startLower = 0x1D44E; // 𝑎
+  for(let i=0;i<26;i++){
+    arr[i] = String.fromCharCode(startUpper + i);
+    arr[26+i] = String.fromCharCode(startLower + i);
+  }
+  return arr;
+})();
+const fnItalic = buildMap(italicChars);
+
+/* Script (cursive) */
+const scriptChars = (function(){
+  const seq = "𝒜𝒝𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵abcdefghijklmnopqrstuvwxyz";
+  const arr = seq.split('');
+  // ensure length 52; if shorter, fill with originals
+  while(arr.length < 52) arr.push('');
+  return arr;
+})();
+const fnScript = buildMap(scriptChars);
+
+/* Fraktur */
+const frakturChars = (function(){
+  const seq = "𝔄𝔅ℭ𝔇𝔈𝔉𝔊𝔋𝔌𝔎𝔏𝔐𝔑𝔒𝔓𝔔𝔕𝔖𝔗𝔘𝔙𝔚𝔛𝔜𝔝abcdefghijklmnopqrstuvwxyz";
+  const arr = seq.split('');
+  while(arr.length < 52) arr.push('');
+  return arr;
+})();
+const fnFraktur = buildMap(frakturChars);
+
+/* Gothic / double-stroke */
+const gothicChars = (function(){
+  const seq = "𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅abcdefghijklmnopqrstuvwxyz";
+  const arr = seq.split('');
+  while(arr.length < 52) arr.push('');
+  return arr;
+})();
+const fnGothic = buildMap(gothicChars);
+
+/* Bubble map (circled letters) */
+const bubbleChars = (function(){
+  const seq = "ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏabcdefghijklmnopqrstuvwxyz"; // approximate
+  const arr = seq.split('');
+  while(arr.length < 52) arr.push('');
+  return arr;
+})();
+const fnBubble = buildMap(bubbleChars);
+
+/* Small caps (map where possible) */
+function toSmallCaps(s){
+  const map = {'a':'ᴀ','b':'ʙ','c':'ᴄ','d':'ᴅ','e':'ᴇ','f':'ꜰ','g':'ɢ','h':'ʜ','i':'ɪ','j':'ᴊ','k':'ᴋ','l':'ʟ','m':'ᴍ','n':'ɴ','o':'ᴏ','p':'ᴘ','q':'ǫ','r':'ʀ','s':'s','t':'ᴛ','u':'ᴜ','v':'ᴠ','w':'ᴡ','x':'x','y':'ʏ','z':'ᴢ'};
+  return s.split('').map(ch => (map[ch.toLowerCase()] || ch)).join('');
+}
+
+/* Tiny / superscript-ish mapping (partial) */
+const tinyMap = (function(){
+  const seq = ['ᴀ','ʙ','ᴄ','ᴅ','ᴇ','ꜰ','ɢ','ʜ','ɪ','ᴊ','ᴋ','ʟ','ᴍ','ɴ','ᴏ','ᴘ','ǫ','ʀ','ꜱ','ᴛ','ᴜ','ᴠ','ᴡ','x','ʏ','ᴢ'];
+  const arr = [];
+  for(let i=0;i<26;i++){ arr[i] = seq[i]; arr[26+i] = seq[i]; }
+  return arr;
+})();
+const fnTiny = buildMap(tinyMap);
+
+/* Upside down (reverse+map) */
+const upMap = { 'a':'ɐ','b':'q','c':'ɔ','d':'p','e':'ǝ','f':'ɟ','g':'ɓ','h':'ɥ','i':'ı','j':'ɾ','k':'ʞ','l':'l','m':'ɯ','n':'u','o':'o','p':'d','q':'b','r':'ɹ','s':'s','t':'ʇ','u':'n','v':'ʌ','w':'ʍ','x':'x','y':'ʎ','z':'z',
+  'A':'∀','B':'𐐒','C':'Ɔ','D':'◖','E':'Ǝ','F':'Ⅎ','G':'⅁','H':'H','I':'I','J':'ſ','K':'⋊','L':'˥','M':'W','N':'N','O':'O','P':'Ԁ','Q':'Q','R':'ᴚ','S':'S','T':'⊥','U':'∩','V':'Λ','W':'M','X':'X','Y':'⅄','Z':'Z'
+};
+function upsideDown(s){
+  return s.split('').reverse().map(ch=> upMap[ch] || upMap[ch.toLowerCase()] || ch).join('');
+}
+
+/* Zalgo / Glitch generator (diacritics) */
+const zalgo_up = ["̍","̎","̄","̅","̿","̑","̆","̐","͒","͗","͑","̇","̈","̊","͂","̓","̔","̓","̋","̌","͊","͋","⟊"];
+const zalgo_mid = ["̕","̡","͜","͝","͞","͟","͠","̸","̴","̶","̩","͍","͖","͇","͈","͉","͎","͌"];
+const zalgo_down = ["̖","̗","̤","͚","͙","͜","ͅ","̜","ͬ","ͭ","ͮ","ͯ","̰","̤","̹"];
+function zalgo(s){
+  let out = '';
+  for(let i=0;i<s.length;i++){
+    out += s[i];
+    const rndUp = Math.floor(Math.random()*2);
+    const rndMid = Math.floor(Math.random()*1);
+    const rndDown = Math.floor(Math.random()*2);
+    for(let j=0;j<rndUp;j++) out += zalgo_up[Math.floor(Math.random()*zalgo_up.length)];
+    for(let j=0;j<rndMid;j++) out += zalgo_mid[Math.floor(Math.random()*zalgo_mid.length)];
+    for(let j=0;j<rndDown;j++) out += zalgo_down[Math.floor(Math.random()*zalgo_down.length)];
+  }
+  return out;
+}
+
+/* Squiggle overlay using combining characters */
+const combining = ['̷','̴','̵','̶','̺','̻','̽','̾','̿','̚'];
+function squiggle(s){
+  let out='';
+  for(let i=0;i<s.length;i++){
+    out += s[i] + combining[i%combining.length];
+  }
+  return out;
+}
+
+/* Decorative wrapper packs */
+const frames = {
+  stars: {left:'★ ', right:' ★'},
+  bracket: {left:'《', right:'》'},
+  sparkle: {left:'✧･ﾟ: *✧', right:'* ✧:･ﾟ✧'},
+  swords: {left:'⚔️━━', right:'━━⚔️'},
+  crown: {left:'👑', right:'👑'},
+  love: {left:'♡', right:'♡'},
+  matrix: {left:'『', right:'』'},
+  gothic: {left:'⎨', right:'⎬'},
+  boxed: {left:'【', right:'】'},
+  wave: {left:'~', right:'~'}
+};
+
+/* Emoji insert packs */
+const emojiPacks = {
+  fire: ['🔥','🔥'],
+  diamonds: ['💎','💎'],
+  stars: ['✦','✦'],
+  moon: ['🌙','🌙'],
+  cute: ['🌸','🌸']
+};
+
+/* Combine transforms list: each item is {id,name,fn} */
+const transforms = [
+  {id:'plain', name:'Plain', fn: s => s},
+  {id:'fullwidth', name:'Fullwidth', fn: fnFullwidth},
+  {id:'bold', name:'Bold', fn: fnBold},
+  {id:'italic', name:'Italic', fn: fnItalic},
+  {id:'script', name:'Cursive', fn: fnScript},
+  {id:'fraktur', name:'Fraktur', fn: fnFraktur},
+  {id:'gothic', name:'Gothic', fn: fnGothic},
+  {id:'bubble', name:'Bubble', fn: fnBubble},
+  {id:'smallcaps', name:'Small Caps', fn: toSmallCaps},
+  {id:'tiny', name:'Tiny', fn: fnTiny},
+  {id:'upside', name:'Upside Down', fn: upsideDown},
+  {id:'zalgo', name:'Zalgo', fn: zalgo},
+  {id:'squiggle', name:'Squiggle', fn: squiggle},
+  {id:'double', name:'DoubleStroke', fn: function(s){ return s.split('').map(ch=>'𝕿'.replace('𝕿','𝕿')).join('') } }, // placeholder; replaced later
+  // Additional pseudo transforms created by composing maps below
+];
+
+/* Many additional combination generator functions (to create many unique results) */
+function addWrapper(s, frameKey){
+  const f = frames[frameKey];
+  if(!f) return s;
+  return f.left + s + f.right;
+}
+function addEmoji(s, packKey){
+  const p = emojiPacks[packKey] || ['',''];
+  return p[0] + ' ' + s + ' ' + p[1];
+}
+
+/* Build a large generated set by combining transforms + wrappers + emoji packs */
+function generateVariants(base){
+  base = base.trim() || 'YourName';
+  const out = [];
+  // primary transforms
+  const primaryFns = [
+    {name:'Plain',fn: x=>x},
+    {name:'Fullwidth',fn:fnFullwidth},
+    {name:'Bold',fn:fnBold},
+    {name:'Italic',fn:fnItalic},
+    {name:'Cursive',fn:fnScript},
+    {name:'Fraktur',fn:fnFraktur},
+    {name:'Gothic',fn:fnGothic},
+    {name:'Bubble',fn:fnBubble},
+    {name:'SmallCaps',fn:toSmallCaps},
+    {name:'Tiny',fn:fnTiny},
+    {name:'Upside',fn:upsideDown},
+    {name:'Zalgo',fn:zalgo},
+    {name:'Squiggle',fn:squiggle},
+  ];
+
+  // extra premium packs: Kanji/Korean/Aesthetic variations (construct by mixing symbols)
+  const kanjiPack = base.split('').map(ch => ch + '　').join(''); // spacing for eastern feel
+  const aestheticLefts = ['𓂀','𓆣','༒','✦','✧','❂','༺','꧁','𓆉','✵'];
+  const aestheticRights = ['𓂀','𓆣','༒','✦','✧','❂','༻','꧂','𓆉','✵'];
+
+  // Frames keys and emoji packs keys
+  const frameKeys = Object.keys(frames);
+  const emojiKeys = Object.keys(emojiPacks);
+
+  // 1) direct transforms
+  for(let t of primaryFns){
+    try{ out.push({label:t.name, text: t.fn(base) }); }catch(e){}
+  }
+
+  // 2) transforms + stars/brackets etc
+  for(let t of primaryFns){
+    for(let fk of frameKeys){
+      try{ out.push({label: t.name + ' + ' + fk, text: addWrapper(t.fn(base), fk)}); }catch(e){}
+    }
+  }
+
+  // 3) transforms + emoji packs
+  for(let t of primaryFns){
+    for(let ek of emojiKeys){
+      try{ out.push({label: t.name + ' + ' + ek, text: addEmoji(t.fn(base), ek)}); }catch(e){}
+    }
+  }
+
+  // 4) double combos: transform1 + transform2
+  for(let i=0;i<primaryFns.length;i++){
+    for(let j=0;j<primaryFns.length;j++){
+      if(i===j) continue;
+      try{
+        const txt = primaryFns[j].fn(primaryFns[i].fn(base));
+        out.push({label: primaryFns[i].name + ' + ' + primaryFns[j].name, text: txt});
+      }catch(e){}
+    }
+  }
+
+  // 5) add aesthetic mixes
+  for(let i=0;i<aestheticLefts.length;i++){
+    const left = aestheticLefts[i];
+    const right = aestheticRights[i] || aestheticLefts[i];
+    out.push({label:'Aesthetic ' + i, text: `${left} ${base} ${right}`});
+    out.push({label:'Aesthetic spaced', text: left + ' ' + base.split('').join(' ') + ' ' + right});
+  }
+
+  // 6) Kanji/Korean themed
+  out.push({label:'Kanji Fusion', text: '名 ' + kanjiPack + ' 名'});
+  out.push({label:'Korean Soft', text: base.split('').join('ㅤ')}); // using spacing char for look
+  out.push({label:'Japanese Aesthetic', text: base.split('').join('ﾠ')});
+
+  // 7) overlays: glitch / zalgo heavy
+  out.push({label:'Zalgo Heavy', text: zalgo(base + '!!')});
+  out.push({label:'Squiggle Fancy', text: squiggle(base)});
+  out.push({label:'Claw Marks', text: '༒' + base + '༒'});
+
+  // 8) Frames with emojis
+  out.push({label:'Crown Frame', text: '👑 ' + base + ' 👑'});
+  out.push({label:'Fire Frame', text: '🔥 ' + base + ' 🔥'});
+  out.push({label:'Diamond Frame', text: '💎 ' + base + ' 💎'});
+
+  // 9) heavy decorative packs
+  const deco = ['✧･ﾟ: *✧','★彡','꧁༺','༻꧂','㋡','✵','✷','✶'];
+  for(let d of deco){
+    out.push({label:'Deco ' + d, text: `${d} ${base} ${d.split('').reverse().join('')}`});
+  }
+
+  // 10) emoji linear styles and spaced
+  const emo = ['💀','🌙','⭐','⚡','☯','✦','✧','✪','🖤','💫'];
+  emo.forEach(
